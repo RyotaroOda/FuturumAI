@@ -1,0 +1,242 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/specie.schema.json",
+    "title": "specie",
+    "description": "Schema for Pokemon specie, including forms and base stats.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "$ref": "#/items/$defs/idString"
+            },
+            "name": {
+                "$ref": "#/items/$defs/localizedName"
+            },
+            "types": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/items/$defs/idString"
+                },
+                "minItems": 1,
+                "maxItems": 2
+            },
+            "baseStats": {
+                "$ref": "#/items/$defs/statsObject"
+            },
+            "weightKg": {
+                "type": "number"
+            },
+            "heightM": {
+                "type": "number"
+            },
+            "abilities": {
+                "type": "object",
+                "properties": {
+                    "primary": {
+                        "$ref": "#/items/$defs/idString"
+                    },
+                    "secondary": {
+                        "$ref": "#/items/$defs/idString"
+                    },
+                    "hidden": {
+                        "$ref": "#/items/$defs/idString"
+                    }
+                },
+                "required": [
+                    "primary"
+                ],
+                "additionalProperties": false
+            },
+            "gender": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "maleOnly",
+                            "femaleOnly",
+                            "genderless",
+                            "ratio"
+                        ]
+                    },
+                    "ratio": {
+                        "type": "object",
+                        "properties": {
+                            "m": {
+                                "type": "number"
+                            },
+                            "f": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "m",
+                            "f"
+                        ],
+                        "additionalProperties": false
+                    }
+                },
+                "required": [
+                    "type"
+                ],
+                "if": {
+                    "properties": {
+                        "type": {
+                            "const": "ratio"
+                        }
+                    }
+                },
+                "then": {
+                    "required": [
+                        "ratio"
+                    ]
+                },
+                "additionalProperties": false
+            },
+            "regulationTags": {
+                "$ref": "typechart.schema.json#/properties/regulationTags"
+            },
+            "generation": {
+                "description": "The Pokemon game generation this data pertains to.",
+                "type": "integer",
+                "minimum": 1
+            },
+            "tags": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "enum": [
+                        "legendary",
+                        "mythical",
+                        "paradox"
+                    ]
+                }
+            },
+            "forms": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "formId": {
+                            "$ref": "#/items/$defs/idString"
+                        },
+                        "name": {
+                            "$ref": "#/items/$defs/localizedName"
+                        },
+                        "legal": {
+                            "type": "boolean"
+                        },
+                        "types": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/items/$defs/idString"
+                            },
+                            "minItems": 1,
+                            "maxItems": 2
+                        },
+                        "baseStats": {
+                            "$ref": "#/items/$defs/statsObject"
+                        },
+                        "abilities": {
+                            "$ref": "#/items/properties/abilities"
+                        },
+                        "weightKg": {
+                            "type": "number"
+                        }
+                    },
+                    "required": [
+                        "formId",
+                        "name",
+                        "legal"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "formChangeRules": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "type": "object"
+                        },
+                        "toFormId": {
+                            "$ref": "#/items/$defs/idString"
+                        }
+                    },
+                    "required": [
+                        "condition",
+                        "toFormId"
+                    ],
+                    "additionalProperties": false
+                }
+            }
+        },
+        "required": [
+            "id",
+            "name",
+            "types",
+            "baseStats",
+            "weightKg",
+            "abilities",
+            "gender",
+            "regulationTags",
+            "generation"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+            "idString": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+            },
+            "localizedName": {
+                "$ref": "natures.schema.json#/items/properties/name"
+            },
+            "statsObject": {
+                "type": "object",
+                "properties": {
+                    "hp": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    },
+                    "atk": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    },
+                    "def": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    },
+                    "spa": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    },
+                    "spd": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    },
+                    "spe": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 255
+                    }
+                },
+                "required": [
+                    "hp",
+                    "atk",
+                    "def",
+                    "spa",
+                    "spd",
+                    "spe"
+                ],
+                "additionalProperties": false
+            }
+        }
+    }
+}

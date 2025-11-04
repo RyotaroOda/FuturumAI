@@ -1,0 +1,227 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/mechanic.schema.json",
+    "title": "Battle mechanic",
+    "description": "Schema for core battle mechanic, constants, and pipelines, based on the official spec v1.0.",
+    "type": "object",
+    "properties": {
+        "damage": {
+            "description": "Parameters related to damage calculation.",
+            "type": "object",
+            "properties": {
+                "randomBins": {
+                    "type": "integer",
+                    "const": 16
+                },
+                "range": {
+                    "type": "array",
+                    "prefixItems": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "minItems": 2,
+                    "maxItems": 2
+                },
+                "critMultiplier": {
+                    "type": "number"
+                },
+                "stab": {
+                    "type": "number"
+                },
+                "teraSameTypeStab": {
+                    "type": "number"
+                },
+                "teraDifferentTypeStab": {
+                    "type": "number"
+                },
+                "spreadMultiplierSingles": {
+                    "type": "number"
+                },
+                "spreadMultiplierDoubles": {
+                    "type": "number"
+                },
+                "roundingOrder": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "base",
+                            "/50",
+                            "+2",
+                            "mod1",
+                            "crit",
+                            "rand",
+                            "stab",
+                            "type",
+                            "burn",
+                            "screens",
+                            "mod2",
+                            "final"
+                        ]
+                    }
+                }
+            },
+            "required": [
+                "randomBins",
+                "range",
+                "critMultiplier",
+                "stab",
+                "teraSameTypeStab",
+                "teraDifferentTypeStab",
+                "spreadMultiplierSingles",
+                "spreadMultiplierDoubles",
+                "roundingOrder"
+            ]
+        },
+        "turnOrderPipeline": {
+            "description": "Defines the pipeline for determining action order within a turn.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "priority",
+                    "onActionOrder",
+                    "trickRoom",
+                    "speedCalc",
+                    "speedTie"
+                ]
+            }
+        },
+        "switchInPipeline": {
+            "description": "Defines the sequence of events upon a Pokemon switching in.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "switch_in",
+                    "entry_hazards",
+                    "on_switch_in_effects",
+                    "field_effects",
+                    "residual"
+                ]
+            }
+        },
+        "protect": {
+            "description": "Parameters for the Protect/Detect move family.",
+            "type": "object",
+            "properties": {
+                "baseSuccessFirst": {
+                    "type": "number"
+                },
+                "second": {
+                    "type": "number"
+                },
+                "third": {
+                    "type": "number"
+                },
+                "decayRule": {
+                    "type": "string",
+                    "enum": [
+                        "geometric"
+                    ]
+                }
+            },
+            "required": [
+                "baseSuccessFirst",
+                "second",
+                "third",
+                "decayRule"
+            ]
+        },
+        "struggle": {
+            "description": "Specifications for the move Struggle.",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "null"
+                },
+                "contact": {
+                    "type": "boolean"
+                },
+                "recoil": {
+                    "type": "object",
+                    "properties": {
+                        "percentOf": {
+                            "type": "string",
+                            "const": "maxHp"
+                        },
+                        "amount": {
+                            "type": "integer",
+                            "const": 25
+                        }
+                    },
+                    "required": [
+                        "percentOf",
+                        "amount"
+                    ]
+                },
+                "protectInteraction": {
+                    "type": "string",
+                    "description": "Describes interaction with protect, e.g., 'bypasses_in_gen5_plus'."
+                }
+            },
+            "required": [
+                "type",
+                "contact",
+                "recoil",
+                "protectInteraction"
+            ]
+        },
+        "tera": {
+            "description": "Core rules for Terastallization.",
+            "type": "object",
+            "properties": {
+                "oncePerTeam": {
+                    "type": "boolean"
+                },
+                "onTeraEvent": {
+                    "type": "boolean",
+                    "description": "Indicates if a dedicated onTera event exists."
+                },
+                "stabRuleFixed": {
+                    "type": "boolean",
+                    "description": "Indicates if STAB rules are fixed."
+                }
+            },
+            "required": [
+                "oncePerTeam",
+                "onTeraEvent",
+                "stabRuleFixed"
+            ]
+        },
+        "clauses": {
+            "description": "Optional boolean flags for common battle clauses.",
+            "type": "object",
+            "properties": {
+                "sleepClause": {
+                    "type": "boolean"
+                },
+                "freezeClause": {
+                    "type": "boolean"
+                },
+                "speciesClause": {
+                    "type": "boolean"
+                },
+                "itemClause": {
+                    "type": "boolean"
+                },
+                "endlessBattleClause": {
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "required": [
+        "damage",
+        "turnOrderPipeline",
+        "switchInPipeline",
+        "protect",
+        "struggle",
+        "tera"
+    ]
+}

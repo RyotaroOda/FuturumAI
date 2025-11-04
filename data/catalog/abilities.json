@@ -1,0 +1,57 @@
+[
+    {
+        "id": "inner_focus",
+        "name": {
+            "en": "Inner Focus",
+            "ja": "せいしんりょく"
+        },
+        "effectTags": [
+            "status_prevention",
+            "stat_prevention"
+        ],
+        "triggers": [
+            {
+                "event": "onTryGrantVolatile",
+                "predicate": {
+                    "volatileId": "flinch"
+                },
+                "effect": {
+                    "effectType": "blockEffect"
+                }
+            },
+            {
+                "event": "onStatStageChange",
+                "predicate": {
+                    "source.abilityId": "intimidate"
+                },
+                "effect": {
+                    "effectType": "blockEffect"
+                }
+            }
+        ]
+    },
+    {
+        "id": "multiscale",
+        "name": {
+            "en": "Multiscale",
+            "ja": "マルチスケイル"
+        },
+        "effectTags": [
+            "damage_reduction"
+        ],
+        "triggers": [
+            {
+                "event": "onDamaged",
+                "predicate": {
+                    "user.hpIsFull": true
+                },
+                "effect": {
+                    "effectType": "damageMultiplier",
+                    "params": {
+                        "multiplier": 0.5
+                    }
+                }
+            }
+        ]
+    }
+]

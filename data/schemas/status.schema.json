@@ -1,0 +1,128 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/status.schema.json",
+    "title": "status",
+    "description": "Schema for primary and volatile status in battle.",
+    "type": "object",
+    "properties": {
+        "primary": {
+            "description": "Primary status, only one can be active at a time.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-z_]+$"
+                    },
+                    "name": {
+                        "$ref": "natures.schema.json#/items/properties/name"
+                    },
+                    "triggers": {
+                        "$ref": "#/definitions/dslArray"
+                    },
+                    "attackHalved": {
+                        "type": "boolean"
+                    },
+                    "residualPercent": {
+                        "type": "number"
+                    },
+                    "isResidualStacking": {
+                        "type": "boolean",
+                        "description": "e.g., Toxic stacks."
+                    },
+                    "actionChancePercent": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                    },
+                    "turnRange": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "canAct": {
+                        "type": "boolean"
+                    },
+                    "thawOnFireHit": {
+                        "type": "boolean"
+                    },
+                    "thawChanceOnActionPercent": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                    }
+                },
+                "required": [
+                    "id",
+                    "name"
+                ]
+            }
+        },
+        "volatile": {
+            "description": "Volatile status, multiple can be active.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-z_]+$"
+                    },
+                    "name": {
+                        "$ref": "natures.schema.json#/items/properties/name"
+                    },
+                    "triggers": {
+                        "$ref": "#/definitions/dslArray"
+                    },
+                    "durationDefault": {
+                        "type": "integer"
+                    },
+                    "stackingRule": {
+                        "type": "string",
+                        "enum": [
+                            "none",
+                            "refresh",
+                            "independent"
+                        ],
+                        "description": "How the status behaves when applied again."
+                    },
+                    "clearRule": {
+                        "type": "string",
+                        "enum": [
+                            "on_switch",
+                            "on_turn_end",
+                            "manual"
+                        ],
+                        "description": "When the status is cleared."
+                    },
+                    "selfHitChancePercent": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                    }
+                },
+                "required": [
+                    "id",
+                    "name"
+                ]
+            }
+        }
+    },
+    "required": [
+        "primary",
+        "volatile"
+    ],
+    "definitions": {
+        "dslArray": {
+            "description": "Array of DSL event triggers.",
+            "type": "array",
+            "items": {
+                "type": "object"
+            }
+        }
+    }
+}

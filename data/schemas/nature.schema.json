@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://futurum.ai/schemas/nature.schema.json",
+  "title": "nature",
+  "description": "Schema for Pokemon nature and their stat modifiers.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Unique identifier for the nature, in snake_case.",
+        "type": "string",
+        "pattern": "^[a-z_]+$"
+      },
+      "name": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "ja": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "ja"
+        ]
+      },
+      "modifiers": {
+        "description": "Stat modifiers. The increased stat has a value of 1.1, the decreased stat has 0.9.",
+        "type": "object",
+        "properties": {
+          "atk": {
+            "type": "number",
+            "enum": [
+              1.1,
+              1.0,
+              0.9
+            ]
+          },
+          "def": {
+            "type": "number",
+            "enum": [
+              1.1,
+              1.0,
+              0.9
+            ]
+          },
+          "spa": {
+            "type": "number",
+            "enum": [
+              1.1,
+              1.0,
+              0.9
+            ]
+          },
+          "spd": {
+            "type": "number",
+            "enum": [
+              1.1,
+              1.0,
+              0.9
+            ]
+          },
+          "spe": {
+            "type": "number",
+            "enum": [
+              1.1,
+              1.0,
+              0.9
+            ]
+          }
+        },
+        "required": [
+          "atk",
+          "def",
+          "spa",
+          "spd",
+          "spe"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "modifiers"
+    ]
+  }
+}

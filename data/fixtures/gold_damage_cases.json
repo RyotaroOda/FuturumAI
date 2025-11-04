@@ -1,0 +1,136 @@
+[
+    {
+        "caseId": "case_001",
+        "description": "基本ケース: 252+ Atk Choice Band Dragonite 'Extreme Speed' vs. 4 HP / 0 Def Flutter Mane",
+        "attacker": {
+            "speciesId": "dragonite",
+            "level": 50,
+            "gender": "m",
+            "natureId": "adamant",
+            "abilityId": "multiscale",
+            "itemId": "choice_band",
+            "moves": [
+                "extreme_speed"
+            ],
+            "teraType": "normal",
+            "ivs": {
+                "hp": 31,
+                "atk": 31,
+                "def": 31,
+                "spa": 31,
+                "spd": 31,
+                "spe": 31
+            },
+            "evs": {
+                "hp": 4,
+                "atk": 252,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 252
+            }
+        },
+        "defender": {
+            "speciesId": "flutter_mane",
+            "level": 50,
+            "gender": "n",
+            "natureId": "timid",
+            "abilityId": "protosynthesis",
+            "moves": [],
+            "ivs": {
+                "hp": 31,
+                "atk": 31,
+                "def": 31,
+                "spa": 31,
+                "spd": 31,
+                "spe": 31
+            },
+            "evs": {
+                "hp": 4,
+                "atk": 0,
+                "def": 0,
+                "spa": 252,
+                "spd": 0,
+                "spe": 252
+            }
+        },
+        "moveId": "extreme_speed",
+        "fieldState": {
+            "isCritical": false
+        },
+        "expectedDamageRange": [
+            0,
+            0
+        ]
+    },
+    {
+        "caseId": "case_002",
+        "description": "いかく影響下: -1 Atk Choice Band Dragonite 'Extreme Speed' vs. 4 HP / 0 Def Flutter Mane",
+        "attacker": {
+            "speciesId": "dragonite",
+            "level": 50,
+            "gender": "m",
+            "natureId": "adamant",
+            "abilityId": "multiscale",
+            "itemId": "choice_band",
+            "moves": [
+                "extreme_speed"
+            ],
+            "teraType": "normal",
+            "ivs": {
+                "hp": 31,
+                "atk": 31,
+                "def": 31,
+                "spa": 31,
+                "spd": 31,
+                "spe": 31
+            },
+            "evs": {
+                "hp": 4,
+                "atk": 252,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 252
+            },
+            "volatile": [
+                {
+                    "id": "stat_change",
+                    "atk": -1
+                }
+            ]
+        },
+        "defender": {
+            "speciesId": "flutter_mane",
+            "level": 50,
+            "gender": "n",
+            "natureId": "timid",
+            "abilityId": "protosynthesis",
+            "moves": [],
+            "ivs": {
+                "hp": 31,
+                "atk": 31,
+                "def": 31,
+                "spa": 31,
+                "spd": 31,
+                "spe": 31
+            },
+            "evs": {
+                "hp": 4,
+                "atk": 0,
+                "def": 0,
+                "spa": 252,
+                "spd": 0,
+                "spe": 252
+            }
+        },
+        "moveId": "extreme_speed",
+        "fieldState": {
+            "isCritical": false
+        },
+        "expectedDamageRange": [
+            0,
+            0
+        ]
+    }
+]

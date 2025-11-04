@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/ability.schema.json",
+    "title": "Ability",
+    "description": "Schema for Pokemon abilities.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "$ref": "species.schema.json#/items/$defs/idString"
+            },
+            "name": {
+                "$ref": "species.schema.json#/items/$defs/localizedName"
+            },
+            "effectTags": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Tags for classifying ability effects (e.g., 'stat_boost', 'weather_related', 'damage_modification')."
+            },
+            "description": {
+                "type": "string"
+            },
+            "triggers": {
+                "$ref": "statuses.schema.json#/definitions/dslArray"
+            }
+        },
+        "required": [
+            "id",
+            "name"
+        ]
+    }
+}

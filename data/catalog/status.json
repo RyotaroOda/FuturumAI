@@ -1,0 +1,296 @@
+{
+    "dataVersion": "0.1.0",
+    "generation": 9,
+    "regulationTags": [
+        "reg_a"
+    ],
+    "primary": [
+        {
+            "id": "burn",
+            "name": {
+                "en": "Burn",
+                "ja": "やけど"
+            },
+            "triggers": [
+                {
+                    "event": "onResidual",
+                    "effect": {
+                        "effectType": "recoil",
+                        "params": {
+                            "percentOf": "maxHp",
+                            "amount": 6.25
+                        }
+                    }
+                },
+                {
+                    "event": "onDamageCalc",
+                    "phase": "mod1",
+                    "predicate": {
+                        "move.category": "physical",
+                        "not": {
+                            "user.abilityId": "guts"
+                        }
+                    },
+                    "effect": {
+                        "effectType": "damageMultiplier",
+                        "params": {
+                            "multiplier": 0.5
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "poison",
+            "name": {
+                "en": "Poison",
+                "ja": "どく"
+            },
+            "triggers": [
+                {
+                    "event": "onResidual",
+                    "effect": {
+                        "effectType": "recoil",
+                        "params": {
+                            "percentOf": "maxHp",
+                            "amount": 12.5
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "toxic",
+            "name": {
+                "en": "Toxic",
+                "ja": "もうどく"
+            },
+            "triggers": [
+                {
+                    "event": "onResidual",
+                    "effect": {
+                        "effectType": "recoil",
+                        "params": {
+                            "percentOf": "maxHp",
+                            "useCounter": "toxic",
+                            "perStack": 6.25
+                        }
+                    }
+                },
+                {
+                    "event": "onTurnEnd",
+                    "effect": {
+                        "effectType": "incrementCounter",
+                        "params": {
+                            "counter": "toxic"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "paralysis",
+            "name": {
+                "en": "Paralysis",
+                "ja": "まひ"
+            },
+            "triggers": [
+                {
+                    "event": "onSpeedCalc",
+                    "effect": {
+                        "effectType": "statMultiplier",
+                        "params": {
+                            "stat": "spe",
+                            "multiplier": 0.5
+                        }
+                    }
+                },
+                {
+                    "event": "beforeMove",
+                    "predicate": {
+                        "randomChance": 25
+                    },
+                    "effect": {
+                        "effectType": "failMove",
+                        "params": {
+                            "reason": "paralyzed"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sleep",
+            "name": {
+                "en": "Sleep",
+                "ja": "ねむり"
+            },
+            "turnRange": [
+                1,
+                3
+            ],
+            "canAct": false
+        },
+        {
+            "id": "freeze",
+            "name": {
+                "en": "Freeze",
+                "ja": "こおり"
+            },
+            "canAct": false,
+            "thawOnFireHit": true,
+            "thawChanceOnActionPercent": 20
+        }
+    ],
+    "volatile": [
+        {
+            "id": "confusion",
+            "name": {
+                "en": "Confusion",
+                "ja": "こんらん"
+            },
+            "durationDefault": 4,
+            "selfHitChancePercent": 33,
+            "clearRule": "manual"
+        },
+        {
+            "id": "taunt",
+            "name": {
+                "en": "Taunt",
+                "ja": "ちょうはつ"
+            },
+            "durationDefault": 3,
+            "clearRule": "on_turn_end",
+            "triggers": [
+                {
+                    "event": "onTryMove",
+                    "predicate": {
+                        "move.category": "status"
+                    },
+                    "effect": {
+                        "effectType": "failMove"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "encore",
+            "name": {
+                "en": "Encore",
+                "ja": "アンコール"
+            },
+            "durationDefault": 3,
+            "clearRule": "on_turn_end",
+            "triggers": [
+                {
+                    "event": "onTryMove",
+                    "predicate": {
+                        "move.id": {
+                            "$neVar": "self.volatile.encore.lockedMoveId"
+                        }
+                    },
+                    "effect": {
+                        "effectType": "failMove"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "substitute",
+            "name": {
+                "en": "Substitute",
+                "ja": "みがわり"
+            },
+            "clearRule": "manual"
+        },
+        {
+            "id": "leech_seed",
+            "name": {
+                "en": "Leech Seed",
+                "ja": "やどりぎのタネ"
+            },
+            "clearRule": "on_switch",
+            "triggers": [
+                {
+                    "event": "onResidual",
+                    "effect": {
+                        "effectType": "drain",
+                        "params": {
+                            "percentOf": "maxHp",
+                            "amount": 12.5,
+                            "recipient": "sourceSlot"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "disable",
+            "name": {
+                "en": "Disable",
+                "ja": "かなしばり"
+            },
+            "durationDefault": 4,
+            "clearRule": "on_turn_end"
+        },
+        {
+            "id": "imprison",
+            "name": {
+                "en": "Imprison",
+                "ja": "ふういん"
+            },
+            "clearRule": "on_switch"
+        },
+        {
+            "id": "heal_block",
+            "name": {
+                "en": "Heal Block",
+                "ja": "かいふくふうじ"
+            },
+            "durationDefault": 5,
+            "clearRule": "on_turn_end"
+        },
+        {
+            "id": "embargo",
+            "name": {
+                "en": "Embargo",
+                "ja": "さしおさえ"
+            },
+            "durationDefault": 5,
+            "clearRule": "on_turn_end"
+        },
+        {
+            "id": "throat_chop",
+            "name": {
+                "en": "Throat Chop",
+                "ja": "じごくづき"
+            },
+            "durationDefault": 2,
+            "clearRule": "on_turn_end"
+        },
+        {
+            "id": "salt_cure",
+            "name": {
+                "en": "Salt Cure",
+                "ja": "しおづけ"
+            },
+            "clearRule": "on_switch"
+        },
+        {
+            "id": "torment",
+            "name": {
+                "en": "Torment",
+                "ja": "いちゃもん"
+            },
+            "clearRule": "on_turn_end"
+        },
+        {
+            "id": "protect_chain",
+            "name": {
+                "en": "Protect Chain",
+                "ja": "まもる連続"
+            },
+            "clearRule": "manual"
+        }
+    ]
+}

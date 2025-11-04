@@ -1,0 +1,22 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.pyc
+.env
+.venv/
+env/
+
+# Node.js
+node_modules/
+dist/
+.npm
+npm-debug.log*
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

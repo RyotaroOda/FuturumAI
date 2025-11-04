@@ -1,0 +1,168 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/team.schema.json",
+    "title": "Team and Set",
+    "description": "Schema for defining a team of Pokemon sets.",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "formatId": {
+            "$ref": "species.schema.json#/items/$defs/idString"
+        },
+        "sets": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "speciesId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "formId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "level": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    },
+                    "gender": {
+                        "type": "string",
+                        "enum": [
+                            "m",
+                            "f",
+                            "n"
+                        ]
+                    },
+                    "natureId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "abilityId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "itemId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "moves": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "species.schema.json#/items/$defs/idString"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                    },
+                    "teraType": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "shiny": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "ivs": {
+                        "$ref": "#/$defs/ivsObject"
+                    },
+                    "evs": {
+                        "$ref": "#/$defs/evsObject"
+                    },
+                    "nickname": {
+                        "type": "string"
+                    },
+                    "happiness": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 255
+                    },
+                    "legalityHint": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "speciesId",
+                    "level",
+                    "gender",
+                    "natureId",
+                    "abilityId",
+                    "moves",
+                    "ivs",
+                    "evs"
+                ]
+            }
+        }
+    },
+    "required": [
+        "sets"
+    ],
+    "$defs": {
+        "statValue": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 252
+        },
+        "ivValue": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+        },
+        "evsObject": {
+            "type": "object",
+            "properties": {
+                "hp": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                },
+                "atk": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                },
+                "def": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                },
+                "spa": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                },
+                "spd": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                },
+                "spe": {
+                    "$ref": "#/$defs/statValue",
+                    "default": 0
+                }
+            },
+            "additionalProperties": false
+        },
+        "ivsObject": {
+            "type": "object",
+            "properties": {
+                "hp": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                },
+                "atk": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                },
+                "def": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                },
+                "spa": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                },
+                "spd": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                },
+                "spe": {
+                    "$ref": "#/$defs/ivValue",
+                    "default": 31
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

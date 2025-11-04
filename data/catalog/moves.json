@@ -1,0 +1,97 @@
+[
+    {
+        "id": "extreme_speed",
+        "name": {
+            "en": "Extreme Speed",
+            "ja": "しんそく"
+        },
+        "type": "normal",
+        "category": "physical",
+        "power": 80,
+        "pp": 5,
+        "priority": 2,
+        "target": "adjacentFoe",
+        "accuracy": 100,
+        "flags": {
+            "contact": true,
+            "protect": true,
+            "mirror": true
+        }
+    },
+    {
+        "id": "earthquake",
+        "name": {
+            "en": "Earthquake",
+            "ja": "じしん"
+        },
+        "type": "ground",
+        "category": "physical",
+        "power": 100,
+        "pp": 10,
+        "priority": 0,
+        "target": "allAdjacent",
+        "accuracy": 100,
+        "flags": {
+            "protect": true,
+            "mirror": true,
+            "punching": false
+        }
+    },
+    {
+        "id": "outrage",
+        "name": {
+            "en": "Outrage",
+            "ja": "げきりん"
+        },
+        "type": "dragon",
+        "category": "physical",
+        "power": 120,
+        "pp": 10,
+        "priority": 0,
+        "target": "randomAdjacentFoe",
+        "accuracy": 100,
+        "flags": {
+            "contact": true,
+            "protect": true,
+            "mirror": true
+        },
+        "multiTurnLock": {
+            "minTurns": 2,
+            "maxTurns": 3,
+            "endEffect": {
+                "grantVolatile": "confusion"
+            }
+        }
+    },
+    {
+        "id": "dragon_dance",
+        "name": {
+            "en": "Dragon Dance",
+            "ja": "りゅうのまい"
+        },
+        "type": "dragon",
+        "category": "status",
+        "power": null,
+        "pp": 20,
+        "priority": 0,
+        "target": "self",
+        "accuracy": {
+            "neverMiss": true
+        },
+        "flags": {
+            "snatch": true,
+            "dance": true
+        },
+        "secondaryEffects": [
+            {
+                "chance": 100,
+                "effectType": "statStageChange",
+                "target": "self",
+                "params": {
+                    "atk": 1,
+                    "spe": 1
+                }
+            }
+        ]
+    }
+]

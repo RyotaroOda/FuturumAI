@@ -1,0 +1,394 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/move.schema.json",
+    "title": "move",
+    "description": "Schema for Pokemon move.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "$ref": "species.schema.json#/items/$defs/idString"
+            },
+            "name": {
+                "$ref": "species.schema.json#/items/$defs/localizedName"
+            },
+            "type": {
+                "$ref": "species.schema.json#/items/$defs/idString"
+            },
+            "category": {
+                "type": "string",
+                "enum": [
+                    "physical",
+                    "special",
+                    "status"
+                ]
+            },
+            "power": {
+                "type": [
+                    "integer",
+                    "null"
+                ]
+            },
+            "pp": {
+                "type": "integer",
+                "minimum": 1
+            },
+            "priority": {
+                "type": "integer"
+            },
+            "target": {
+                "type": "string",
+                "enum": [
+                    "self",
+                    "adjacentFoe",
+                    "allAdjacentFoes",
+                    "adjacentAlly",
+                    "allySide",
+                    "foeSide",
+                    "allAdjacent",
+                    "field",
+                    "randomAdjacentFoe",
+                    "bothFoes"
+                ]
+            },
+            "accuracy": {
+                "oneOf": [
+                    {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "neverMiss": {
+                                "type": "boolean"
+                            },
+                            "conditional": {
+                                "type": "object"
+                            }
+                        },
+                        "oneOf": [
+                            {
+                                "required": [
+                                    "neverMiss"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "conditional"
+                                ]
+                            }
+                        ],
+                        "additionalProperties": false
+                    }
+                ]
+            },
+            "flags": {
+                "type": "object",
+                "properties": {
+                    "contact": {
+                        "type": "boolean"
+                    },
+                    "protect": {
+                        "type": "boolean"
+                    },
+                    "mirror": {
+                        "type": "boolean"
+                    },
+                    "snatch": {
+                        "type": "boolean"
+                    },
+                    "gravity": {
+                        "type": "boolean"
+                    },
+                    "dance": {
+                        "type": "boolean"
+                    },
+                    "pulse": {
+                        "type": "boolean"
+                    },
+                    "slicing": {
+                        "type": "boolean"
+                    },
+                    "wind": {
+                        "type": "boolean"
+                    },
+                    "bullet": {
+                        "type": "boolean"
+                    },
+                    "sound": {
+                        "type": "boolean"
+                    },
+                    "powder": {
+                        "type": "boolean"
+                    },
+                    "heal": {
+                        "type": "boolean"
+                    },
+                    "bypassSubstitute": {
+                        "type": "boolean"
+                    },
+                    "bypassProtect": {
+                        "type": "boolean"
+                    },
+                    "highCrit": {
+                        "type": "boolean"
+                    },
+                    "ignoreAccStage": {
+                        "type": "boolean"
+                    },
+                    "ignoreEvasion": {
+                        "type": "boolean"
+                    },
+                    "punching": {
+                        "type": "boolean"
+                    },
+                    "biting": {
+                        "type": "boolean"
+                    },
+                    "reflectable": {
+                        "type": "boolean"
+                    },
+                    "explosive": {
+                        "type": "boolean"
+                    },
+                    "blockedByThroatChop": {
+                        "type": "boolean"
+                    },
+                    "forbiddenByGravity": {
+                        "type": "boolean"
+                    },
+                    "blockedByHealBlock": {
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "hits": {
+                "type": "object",
+                "properties": {
+                    "min": {
+                        "type": "integer"
+                    },
+                    "max": {
+                        "type": "integer"
+                    },
+                    "separateAccuracy": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "min",
+                    "max"
+                ],
+                "additionalProperties": false
+            },
+            "twoTurn": {
+                "type": "object",
+                "properties": {
+                    "chargeTurns": {
+                        "type": "integer"
+                    },
+                    "skipInWeather": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "semiInvulnerableState": {
+                        "type": "string",
+                        "enum": [
+                            "fly",
+                            "dive",
+                            "dig",
+                            "bounce",
+                            "shadow_force"
+                        ]
+                    }
+                },
+                "required": [
+                    "chargeTurns"
+                ],
+                "additionalProperties": false
+            },
+            "multiTurnLock": {
+                "type": "object",
+                "properties": {
+                    "minTurns": {
+                        "type": "integer"
+                    },
+                    "maxTurns": {
+                        "type": "integer"
+                    },
+                    "endEffect": {
+                        "type": "object",
+                        "properties": {
+                            "grantVolatile": {
+                                "type": "string",
+                                "const": "confusion"
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "minTurns",
+                    "maxTurns"
+                ],
+                "additionalProperties": false
+            },
+            "ohko": {
+                "type": "boolean"
+            },
+            "alwaysCrit": {
+                "type": "boolean"
+            },
+            "recharge": {
+                "type": "object",
+                "properties": {
+                    "turns": {
+                        "const": 1
+                    }
+                },
+                "required": [
+                    "turns"
+                ],
+                "additionalProperties": false
+            },
+            "crash": {
+                "type": "object",
+                "properties": {
+                    "on": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "miss",
+                                "protect",
+                                "immune"
+                            ]
+                        }
+                    },
+                    "percentOf": {
+                        "type": "string",
+                        "const": "maxHp"
+                    },
+                    "amount": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "on",
+                    "percentOf",
+                    "amount"
+                ],
+                "additionalProperties": false
+            },
+            "powerFormula": {
+                "type": "string",
+                "enum": [
+                    "elec_ball",
+                    "heavy_slam",
+                    "body_press",
+                    "foul_play",
+                    "counter",
+                    "metal_burst",
+                    "psyshock",
+                    "natural_gift",
+                    "fling"
+                ]
+            },
+            "secondaryEffects": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "chance": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                        },
+                        "effectType": {
+                            "type": "string"
+                        },
+                        "target": {
+                            "type": "string",
+                            "enum": [
+                                "self",
+                                "target",
+                                "allySide",
+                                "foeSide",
+                                "field"
+                            ]
+                        },
+                        "params": {
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "chance",
+                        "effectType"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "recoil": {
+                "$ref": "#/items/$defs/percentBasedEffect"
+            },
+            "drain": {
+                "$ref": "#/items/$defs/percentBasedEffect"
+            },
+            "kind": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "tags": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "dsl": {
+                "$ref": "statuses.schema.json#/definitions/dslArray"
+            }
+        },
+        "required": [
+            "id",
+            "name",
+            "type",
+            "category",
+            "power",
+            "pp",
+            "priority",
+            "target",
+            "accuracy",
+            "flags"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+            "percentBasedEffect": {
+                "type": "object",
+                "properties": {
+                    "percentOf": {
+                        "type": "string",
+                        "enum": [
+                            "damage",
+                            "maxHp"
+                        ]
+                    },
+                    "amount": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "percentOf",
+                    "amount"
+                ],
+                "additionalProperties": false
+            }
+        }
+    }
+}

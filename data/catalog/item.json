@@ -1,0 +1,102 @@
+[
+    {
+        "id": "choice_band",
+        "name": {
+            "en": "Choice Band",
+            "ja": "こだわりハチマキ"
+        },
+        "kind": "choice_band",
+        "consumable": false,
+        "oneTimeUse": false,
+        "trickable": true,
+        "removable": true,
+        "triggers": [
+            {
+                "event": "onDamageCalc",
+                "phase": "mod1",
+                "predicate": {
+                    "move.category": "physical"
+                },
+                "effect": {
+                    "effectType": "damageMultiplier",
+                    "params": {
+                        "multiplier": 1.5
+                    }
+                }
+            },
+            {
+                "event": "onTryMove",
+                "predicate": {
+                    "move.id": {
+                        "$neVar": "self.volatile.choice_lock.moveId"
+                    }
+                },
+                "effect": {
+                    "effectType": "failMove"
+                }
+            }
+        ]
+    },
+    {
+        "id": "lum_berry",
+        "name": {
+            "en": "Lum Berry",
+            "ja": "ラムのみ"
+        },
+        "kind": "berry",
+        "consumable": true,
+        "oneTimeUse": true,
+        "trickable": true,
+        "removable": true,
+        "triggers": [
+            {
+                "event": "onTryGrantStatus",
+                "effect": [
+                    {
+                        "effectType": "blockEffect"
+                    },
+                    {
+                        "effectType": "consumeItem"
+                    }
+                ]
+            },
+            {
+                "event": "onTryGrantVolatile",
+                "predicate": {
+                    "volatileId": "confusion"
+                },
+                "effect": [
+                    {
+                        "effectType": "blockEffect"
+                    },
+                    {
+                        "effectType": "consumeItem"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "heavy_duty_boots",
+        "name": {
+            "en": "Heavy-Duty Boots",
+            "ja": "あつぞこブーツ"
+        },
+        "kind": "other",
+        "consumable": false,
+        "oneTimeUse": false,
+        "trickable": true,
+        "removable": true,
+        "triggers": [
+            {
+                "event": "onSwitchIn",
+                "predicate": {
+                    "sideConditionPresent": "entry_hazards"
+                },
+                "effect": {
+                    "effectType": "blockEffect"
+                }
+            }
+        ]
+    }
+]

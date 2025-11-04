@@ -1,0 +1,352 @@
+[
+    {
+        "id": "hardy",
+        "name": {
+            "en": "Hardy",
+            "ja": "がんばりや"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "lonely",
+        "name": {
+            "en": "Lonely",
+            "ja": "さみしがり"
+        },
+        "modifiers": {
+            "atk": 1.1,
+            "def": 0.9,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "brave",
+        "name": {
+            "en": "Brave",
+            "ja": "ゆうかん"
+        },
+        "modifiers": {
+            "atk": 1.1,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 0.9
+        }
+    },
+    {
+        "id": "adamant",
+        "name": {
+            "en": "Adamant",
+            "ja": "いじっぱり"
+        },
+        "modifiers": {
+            "atk": 1.1,
+            "def": 1.0,
+            "spa": 0.9,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "naughty",
+        "name": {
+            "en": "Naughty",
+            "ja": "やんちゃ"
+        },
+        "modifiers": {
+            "atk": 1.1,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 0.9,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "bold",
+        "name": {
+            "en": "Bold",
+            "ja": "ずぶとい"
+        },
+        "modifiers": {
+            "atk": 0.9,
+            "def": 1.1,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "docile",
+        "name": {
+            "en": "Docile",
+            "ja": "すなお"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "relaxed",
+        "name": {
+            "en": "Relaxed",
+            "ja": "のんき"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.1,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 0.9
+        }
+    },
+    {
+        "id": "impish",
+        "name": {
+            "en": "Impish",
+            "ja": "わんぱく"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.1,
+            "spa": 0.9,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "lax",
+        "name": {
+            "en": "Lax",
+            "ja": "のうてんき"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.1,
+            "spa": 1.0,
+            "spd": 0.9,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "timid",
+        "name": {
+            "en": "Timid",
+            "ja": "おくびょう"
+        },
+        "modifiers": {
+            "atk": 0.9,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.1
+        }
+    },
+    {
+        "id": "hasty",
+        "name": {
+            "en": "Hasty",
+            "ja": "せっかち"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 0.9,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.1
+        }
+    },
+    {
+        "id": "serious",
+        "name": {
+            "en": "Serious",
+            "ja": "まじめ"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "jolly",
+        "name": {
+            "en": "Jolly",
+            "ja": "ようき"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 0.9,
+            "spd": 1.0,
+            "spe": 1.1
+        }
+    },
+    {
+        "id": "naive",
+        "name": {
+            "en": "Naive",
+            "ja": "むじゃき"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 0.9,
+            "spe": 1.1
+        }
+    },
+    {
+        "id": "modest",
+        "name": {
+            "en": "Modest",
+            "ja": "ひかえめ"
+        },
+        "modifiers": {
+            "atk": 0.9,
+            "def": 1.0,
+            "spa": 1.1,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "mild",
+        "name": {
+            "en": "Mild",
+            "ja": "おっとり"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 0.9,
+            "spa": 1.1,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "quiet",
+        "name": {
+            "en": "Quiet",
+            "ja": "れいせい"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.1,
+            "spd": 1.0,
+            "spe": 0.9
+        }
+    },
+    {
+        "id": "bashful",
+        "name": {
+            "en": "Bashful",
+            "ja": "てれや"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "rash",
+        "name": {
+            "en": "Rash",
+            "ja": "うっかりや"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.1,
+            "spd": 0.9,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "calm",
+        "name": {
+            "en": "Calm",
+            "ja": "おだやか"
+        },
+        "modifiers": {
+            "atk": 0.9,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.1,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "gentle",
+        "name": {
+            "en": "Gentle",
+            "ja": "おとなしい"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 0.9,
+            "spa": 1.0,
+            "spd": 1.1,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "sassy",
+        "name": {
+            "en": "Sassy",
+            "ja": "なまいき"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.1,
+            "spe": 0.9
+        }
+    },
+    {
+        "id": "careful",
+        "name": {
+            "en": "Careful",
+            "ja": "しんちょう"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 0.9,
+            "spd": 1.1,
+            "spe": 1.0
+        }
+    },
+    {
+        "id": "quirky",
+        "name": {
+            "en": "Quirky",
+            "ja": "きまぐれ"
+        },
+        "modifiers": {
+            "atk": 1.0,
+            "def": 1.0,
+            "spa": 1.0,
+            "spd": 1.0,
+            "spe": 1.0
+        }
+    }
+]

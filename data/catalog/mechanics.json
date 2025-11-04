@@ -1,0 +1,68 @@
+{
+    "dataVersion": "0.1.0",
+    "generation": 9,
+    "regulationTags": [
+        "reg_a"
+    ],
+    "damage": {
+        "randomBins": 16,
+        "range": [
+            0.85,
+            1.0
+        ],
+        "critMultiplier": 1.5,
+        "stab": 1.5,
+        "teraSameTypeStab": 2.0,
+        "teraDifferentTypeStab": 1.5,
+        "spreadMultiplierSingles": 1.0,
+        "spreadMultiplierDoubles": 0.75,
+        "roundingOrder": [
+            "base",
+            "/50",
+            "+2",
+            "mod1",
+            "crit",
+            "rand",
+            "stab",
+            "type",
+            "burn",
+            "screens",
+            "mod2",
+            "final"
+        ]
+    },
+    "turnOrderPipeline": [
+        "priority",
+        "onActionOrder",
+        "trickRoom",
+        "speedCalc",
+        "speedTie"
+    ],
+    "switchInPipeline": [
+        "switch_in",
+        "entry_hazards",
+        "on_switch_in_effects",
+        "field_effects",
+        "residual"
+    ],
+    "protect": {
+        "baseSuccessFirst": 1.0,
+        "second": 0.33,
+        "third": 0.11,
+        "decayRule": "geometric"
+    },
+    "struggle": {
+        "type": null,
+        "contact": true,
+        "recoil": {
+            "percentOf": "maxHp",
+            "amount": 25
+        },
+        "protectInteraction": "bypasses_in_gen5_plus"
+    },
+    "tera": {
+        "oncePerTeam": true,
+        "onTeraEvent": true,
+        "stabRuleFixed": true
+    }
+}

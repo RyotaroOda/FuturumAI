@@ -1,0 +1,32 @@
+{
+    "dragonite": [
+        {
+            "moveId": "extreme_speed",
+            "method": "tutor",
+            "legalIn": [
+                "reg_a"
+            ]
+        },
+        {
+            "moveId": "earthquake",
+            "method": "tm",
+            "legalIn": [
+                "reg_a"
+            ]
+        },
+        {
+            "moveId": "outrage",
+            "method": "tm",
+            "legalIn": [
+                "reg_a"
+            ]
+        },
+        {
+            "moveId": "dragon_dance",
+            "method": "tm",
+            "legalIn": [
+                "reg_a"
+            ]
+        }
+    ]
+}

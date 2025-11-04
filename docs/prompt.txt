@@ -1,0 +1,192 @@
+// data/catalog/typechart.json
+{
+  "dataVersion": "0.1.0",
+  "generation": 9,
+  "regulationTags": ["reg_a"],
+  "types": [
+    "normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground", 
+    "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"
+  ],
+  "effectiveness": {
+    "normal":   {"rock": 0.5, "ghost": 0, "steel": 0.5},
+    "fire":     {"fire": 0.5, "water": 0.5, "grass": 2, "ice": 2, "bug": 2, "rock": 0.5, "dragon": 0.5, "steel": 2},
+    "water":    {"fire": 2, "water": 0.5, "grass": 0.5, "ground": 2, "rock": 2, "dragon": 0.5},
+    "grass":    {"fire": 0.5, "water": 2, "grass": 0.5, "poison": 0.5, "ground": 2, "flying": 0.5, "bug": 0.5, "rock": 2, "dragon": 0.5, "steel": 0.5},
+    "electric": {"water": 2, "grass": 0.5, "electric": 0.5, "ground": 0, "flying": 2, "dragon": 0.5},
+    "ice":      {"fire": 0.5, "water": 0.5, "grass": 2, "ice": 0.5, "ground": 2, "flying": 2, "dragon": 2, "steel": 0.5},
+    "fighting": {"normal": 2, "ice": 2, "poison": 0.5, "flying": 0.5, "psychic": 0.5, "bug": 0.5, "rock": 2, "ghost": 0, "dark": 2, "steel": 2, "fairy": 0.5},
+    "poison":   {"grass": 2, "poison": 0.5, "ground": 0.5, "rock": 0.5, "ghost": 0.5, "steel": 0, "fairy": 2},
+    "ground":   {"fire": 2, "electric": 2, "grass": 0.5, "poison": 2, "flying": 0, "bug": 0.5, "rock": 2, "steel": 2},
+    "flying":   {"grass": 2, "electric": 0.5, "fighting": 2, "bug": 2, "rock": 0.5, "steel": 0.5},
+    "psychic":  {"fighting": 2, "poison": 2, "psychic": 0.5, "dark": 0, "steel": 0.5},
+    "bug":      {"fire": 0.5, "grass": 2, "fighting": 0.5, "poison": 0.5, "flying": 0.5, "psychic": 2, "ghost": 0.5, "dark": 2, "steel": 0.5, "fairy": 0.5},
+    "rock":     {"fire": 2, "ice": 2, "fighting": 0.5, "ground": 0.5, "flying": 2, "bug": 2, "steel": 0.5},
+    "ghost":    {"normal": 0, "psychic": 2, "ghost": 2, "dark": 0.5},
+    "dragon":   {"dragon": 2, "steel": 0.5, "fairy": 0},
+    "dark":     {"fighting": 0.5, "psychic": 2, "ghost": 2, "dark": 0.5, "fairy": 0.5},
+    "steel":    {"fire": 0.5, "water": 0.5, "electric": 0.5, "ice": 2, "rock": 2, "steel": 0.5, "fairy": 2},
+    "fairy":    {"fire": 0.5, "fighting": 2, "poison": 0.5, "dragon": 2, "dark": 2, "steel": 0.5}
+  }
+}
+// data/catalog/natures.json
+[
+  { "id": "hardy", "name": { "en": "Hardy", "ja": "がんばりや" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "lonely", "name": { "en": "Lonely", "ja": "さみしがり" }, "modifiers": { "atk": 1.1, "def": 0.9, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "brave", "name": { "en": "Brave", "ja": "ゆうかん" }, "modifiers": { "atk": 1.1, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 0.9 } },
+  { "id": "adamant", "name": { "en": "Adamant", "ja": "いじっぱり" }, "modifiers": { "atk": 1.1, "def": 1.0, "spa": 0.9, "spd": 1.0, "spe": 1.0 } },
+  { "id": "naughty", "name": { "en": "Naughty", "ja": "やんちゃ" }, "modifiers": { "atk": 1.1, "def": 1.0, "spa": 1.0, "spd": 0.9, "spe": 1.0 } },
+  { "id": "bold", "name": { "en": "Bold", "ja": "ずぶとい" }, "modifiers": { "atk": 0.9, "def": 1.1, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "docile", "name": { "en": "Docile", "ja": "すなお" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "relaxed", "name": { "en": "Relaxed", "ja": "のんき" }, "modifiers": { "atk": 1.0, "def": 1.1, "spa": 1.0, "spd": 1.0, "spe": 0.9 } },
+  { "id": "impish", "name": { "en": "Impish", "ja": "わんぱく" }, "modifiers": { "atk": 1.0, "def": 1.1, "spa": 0.9, "spd": 1.0, "spe": 1.0 } },
+  { "id": "lax", "name": { "en": "Lax", "ja": "のうてんき" }, "modifiers": { "atk": 1.0, "def": 1.1, "spa": 1.0, "spd": 0.9, "spe": 1.0 } },
+  { "id": "timid", "name": { "en": "Timid", "ja": "おくびょう" }, "modifiers": { "atk": 0.9, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.1 } },
+  { "id": "hasty", "name": { "en": "Hasty", "ja": "せっかち" }, "modifiers": { "atk": 1.0, "def": 0.9, "spa": 1.0, "spd": 1.0, "spe": 1.1 } },
+  { "id": "serious", "name": { "en": "Serious", "ja": "まじめ" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "jolly", "name": { "en": "Jolly", "ja": "ようき" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 0.9, "spd": 1.0, "spe": 1.1 } },
+  { "id": "naive", "name": { "en": "Naive", "ja": "むじゃき" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 0.9, "spe": 1.1 } },
+  { "id": "modest", "name": { "en": "Modest", "ja": "ひかえめ" }, "modifiers": { "atk": 0.9, "def": 1.0, "spa": 1.1, "spd": 1.0, "spe": 1.0 } },
+  { "id": "mild", "name": { "en": "Mild", "ja": "おっとり" }, "modifiers": { "atk": 1.0, "def": 0.9, "spa": 1.1, "spd": 1.0, "spe": 1.0 } },
+  { "id": "quiet", "name": { "en": "Quiet", "ja": "れいせい" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.1, "spd": 1.0, "spe": 0.9 } },
+  { "id": "bashful", "name": { "en": "Bashful", "ja": "てれや" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0 } },
+  { "id": "rash", "name": { "en": "Rash", "ja": "うっかりや" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.1, "spd": 0.9, "spe": 1.0 } },
+  { "id": "calm", "name": { "en": "Calm", "ja": "おだやか" }, "modifiers": { "atk": 0.9, "def": 1.0, "spa": 1.0, "spd": 1.1, "spe": 1.0 } },
+  { "id": "gentle", "name": { "en": "Gentle", "ja": "おとなしい" }, "modifiers": { "atk": 1.0, "def": 0.9, "spa": 1.0, "spd": 1.1, "spe": 1.0 } },
+  { "id": "sassy", "name": { "en": "Sassy", "ja": "なまいき" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.1, "spe": 0.9 } },
+  { "id": "careful", "name": { "en": "Careful", "ja": "しんちょう" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 0.9, "spd": 1.1, "spe": 1.0 } },
+  { "id": "quirky", "name": { "en": "Quirky", "ja": "きまぐれ" }, "modifiers": { "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0 } }
+]
+// data/catalog/mechanics.json
+{
+  "dataVersion": "0.1.0",
+  "generation": 9,
+  "regulationTags": ["reg_a"],
+  "damage": {
+    "randomBins": 16,
+    "range": [0.85, 1.0],
+    "critMultiplier": 1.5,
+    "stab": 1.5,
+    "teraSameTypeStab": 2.0,
+    "teraDifferentTypeStab": 1.5,
+    "spreadMultiplierSingles": 1.0,
+    "spreadMultiplierDoubles": 0.75,
+    "roundingOrder": [
+      "base", "/50", "+2", "mod1", "crit", "rand", "stab", "type", "burn", "screens", "mod2", "final"
+    ]
+  },
+  "turnOrderPipeline": [
+    "priority",
+    "onActionOrder",
+    "trickRoom",
+    "speed",
+    "speedTie"
+  ],
+  "switchInPipeline": [
+    "switch_in",
+    "entry_hazards",
+    "on_switch_in_effects",
+    "field_effects",
+    "residual"
+  ],
+  "protect": {
+    "baseSuccessFirst": 1.0,
+    "second": 0.33,
+    "third": 0.11,
+    "decayRule": "geometric"
+  },
+  "struggle": {
+    "type": null,
+    "contact": true,
+    "recoil": {
+      "percentOf": "maxHp",
+      "amount": 25
+    },
+    "protectInteraction": "bypasses"
+  },
+  "tera": {
+    "oncePerTeam": true,
+    "onTeraEvent": true,
+    "stabRuleFixed": true
+  }
+}
+// data/catalog/statuses.json
+{
+  "dataVersion": "0.1.0",
+  "generation": 9,
+  "regulationTags": ["reg_a"],
+  "primary": [
+    {
+      "id": "burn",
+      "name": { "en": "Burn", "ja": "やけど" },
+      "triggers": [
+        { "event": "onResidual", "effect": { "effectType": "recoil", "params": { "percentOf": "maxHp", "amount": 6.25 } } },
+        { "event": "onDamageCalc", "phase": "atkStage", "predicate": { "move.category": "physical" }, "effect": { "effectType": "statMultiplier", "params": { "stat": "atk", "multiplier": 0.5 } } }
+      ]
+    },
+    { "id": "poison", "name": { "en": "Poison", "ja": "どく" }, "triggers": [{ "event": "onResidual", "effect": { "effectType": "recoil", "params": { "percentOf": "maxHp", "amount": 12.5 } } }] },
+    { "id": "toxic", "name": { "en": "Toxic", "ja": "もうどく" }, "isResidualStacking": true, "triggers": [{ "event": "onResidual", "effect": { "effectType": "recoil", "params": { "percentOf": "maxHp", "amount": 6.25, "stacking": true } } }] },
+    { "id": "paralysis", "name": { "en": "Paralysis", "ja": "まひ" }, "actionChancePercent": 75, "triggers": [{ "event": "onSpeedCalc", "effect": { "effectType": "statMultiplier", "params": { "stat": "spe", "multiplier": 0.5 } } }] },
+    { "id": "sleep", "name": { "en": "Sleep", "ja": "ねむり" }, "turnRange": [1, 3], "canAct": false },
+    { "id": "freeze", "name": { "en": "Freeze", "ja": "こおり" }, "canAct": false, "thawOnFireHit": true, "thawChanceOnActionPercent": 20 }
+  ],
+  "volatile": [
+    { "id": "confusion", "name": { "en": "Confusion", "ja": "こんらん" }, "durationDefault": 4, "selfHitChancePercent": 33, "clearRule": "manual" },
+    { "id": "taunt", "name": { "en": "Taunt", "ja": "ちょうはつ" }, "durationDefault": 3, "clearRule": "on_turn_end", "triggers": [{ "event": "onTryMove", "predicate": { "move.category": "status" }, "effect": { "effectType": "failMove" } }] },
+    { "id": "encore", "name": { "en": "Encore", "ja": "アンコール" }, "durationDefault": 3, "clearRule": "on_turn_end", "triggers": [{ "event": "onTryMove", "predicate": { "move.id": { "$ne": "last_used_move_id" } }, "effect": { "effectType": "failMove" } }] },
+    { "id": "substitute", "name": { "en": "Substitute", "ja": "みがわり" }, "clearRule": "manual" },
+    { "id": "leech_seed", "name": { "en": "Leech Seed", "ja": "やどりぎのタネ" }, "clearRule": "on_switch", "triggers": [{ "event": "onResidual", "effect": { "effectType": "drain", "params": { "percentOf": "maxHp", "amount": 12.5, "target": "sourceSlot" } } }] },
+    { "id": "disable", "name": { "en": "Disable", "ja": "かなしばり" }, "durationDefault": 4, "clearRule": "on_turn_end" },
+    { "id": "imprison", "name": { "en": "Imprison", "ja": "ふういん" }, "clearRule": "on_switch" },
+    { "id": "heal_block", "name": { "en": "Heal Block", "ja": "かいふくふうじ" }, "durationDefault": 5, "clearRule": "on_turn_end" },
+    { "id": "embargo", "name": { "en": "Embargo", "ja": "さしおさえ" }, "durationDefault": 5, "clearRule": "on_turn_end" },
+    { "id": "throat_chop", "name": { "en": "Throat Chop", "ja": "じごくづき" }, "durationDefault": 2, "clearRule": "on_turn_end" },
+    { "id": "salt_cure", "name": { "en": "Salt Cure", "ja": "しおづけ" }, "clearRule": "on_switch" },
+    { "id": "torment", "name": { "en": "Torment", "ja": "いちゃもん" }, "clearRule": "on_turn_end" },
+    { "id": "protect_chain", "name": { "en": "Protect Chain", "ja": "まもる連続" }, "clearRule": "manual" }
+  ]
+}
+// data/catalog/fields.json
+{
+  "dataVersion": "0.1.0",
+  "generation": 9,
+  "regulationTags": ["reg_a"],
+  "battleField": {
+    "weather": [
+      { "id": "sun", "name": { "en": "Harsh Sunlight", "ja": "ひざしがつよい" }, "durationDefault": 5, "extendByItem": ["heat_rock"] },
+      { "id": "rain", "name": { "en": "Rain", "ja": "あめ" }, "durationDefault": 5, "extendByItem": ["damp_rock"] },
+      { "id": "sandstorm", "name": { "en": "Sandstorm", "ja": "すなあらし" }, "durationDefault": 5, "extendByItem": ["smooth_rock"] },
+      { "id": "snow", "name": { "en": "Snow", "ja": "ゆき" }, "durationDefault": 5, "extendByItem": ["icy_rock"] }
+    ],
+    "terrain": [
+      { "id": "electric_terrain", "name": { "en": "Electric Terrain", "ja": "エレキフィールド" }, "durationDefault": 5, "extendByItem": ["terrain_extender"] },
+      { "id": "grassy_terrain", "name": { "en": "Grassy Terrain", "ja": "グラスフィールド" }, "durationDefault": 5, "extendByItem": ["terrain_extender"] },
+      { "id": "misty_terrain", "name": { "en": "Misty Terrain", "ja": "ミストフィールド" }, "durationDefault": 5, "extendByItem": ["terrain_extender"] },
+      { "id": "psychic_terrain", "name": { "en": "Psychic Terrain", "ja": "サイコフィールド" }, "durationDefault": 5, "extendByItem": ["terrain_extender"] }
+    ],
+    "rooms": [
+      { "id": "trick_room", "name": { "en": "Trick Room", "ja": "トリックルーム" }, "durationDefault": 5 },
+      { "id": "wonder_room", "name": { "en": "Wonder Room", "ja": "ワンダールーム" }, "durationDefault": 5 },
+      { "id": "magic_room", "name": { "en": "Magic Room", "ja": "マジックルーム" }, "durationDefault": 5 }
+    ],
+    "gravity": [
+      { "id": "gravity", "name": { "en": "Gravity", "ja": "じゅうりょく" }, "durationDefault": 5 }
+    ]
+  },
+  "sideConditions": {
+    "entryHazards": [
+      { "id": "stealth_rock", "name": { "en": "Stealth Rock", "ja": "ステルスロック" }, "maxStacks": 1, "swappable": true },
+      { "id": "spikes", "name": { "en": "Spikes", "ja": "まきびし" }, "maxStacks": 3, "swappable": true },
+      { "id": "toxic_spikes", "name": { "en": "Toxic Spikes", "ja": "どくびし" }, "maxStacks": 2, "swappable": true },
+      { "id": "sticky_web", "name": { "en": "Sticky Web", "ja": "ねばねばネット" }, "maxStacks": 1, "swappable": true }
+    ],
+    "screens": [
+      { "id": "reflect", "name": { "en": "Reflect", "ja": "リフレクター" }, "durationDefault": 5, "multiplierSingles": 0.5, "multiplierDoubles": 0.66, "critBypass": true, "swappable": false },
+      { "id": "light_screen", "name": { "en": "Light Screen", "ja": "ひかりのかべ" }, "durationDefault": 5, "multiplierSingles": 0.5, "multiplierDoubles": 0.66, "critBypass": true, "swappable": false },
+      { "id": "aurora_veil", "name": { "en": "Aurora Veil", "ja": "オーロラベール" }, "durationDefault": 5, "multiplierSingles": 0.5, "multiplierDoubles": 0.66, "critBypass": true, "swappable": false }
+    ],
+    "tailwind": [
+      { "id": "tailwind", "name": { "en": "Tailwind", "ja": "おいかぜ" }, "durationDefault": 4, "swappable": false }
+    ]
+  },
+  "slotConditions": []
+}

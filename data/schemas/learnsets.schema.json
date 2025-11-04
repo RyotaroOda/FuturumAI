@@ -1,0 +1,61 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/learnset.schema.json",
+    "title": "Learnset",
+    "description": "Schema for associating species with the moves they can learn.",
+    "type": "object",
+    "patternProperties": {
+        "^[a-z0-9_]+$": {
+            "description": "The key is a speciesId. The value is an array of learnable moves.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "moveId": {
+                        "$ref": "species.schema.json#/items/$defs/idString"
+                    },
+                    "method": {
+                        "type": "string",
+                        "enum": [
+                            "level",
+                            "tm",
+                            "egg",
+                            "tutor",
+                            "transfer"
+                        ]
+                    },
+                    "level": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    },
+                    "legalIn": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "species.schema.json#/items/$defs/idString"
+                        }
+                    }
+                },
+                "required": [
+                    "moveId",
+                    "method"
+                ],
+                "if": {
+                    "properties": {
+                        "method": {
+                            "const": "level"
+                        }
+                    }
+                },
+                "then": {
+                    "required": [
+                        "moveId",
+                        "method",
+                        "level"
+                    ]
+                }
+            }
+        }
+    },
+    "additionalProperties": false
+}

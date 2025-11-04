@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/gold_damage_cases.schema.json",
+    "title": "Gold Damage Test Cases",
+    "description": "Schema for defining golden path damage calculation test cases.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "caseId": {
+                "type": "string",
+                "description": "Unique identifier for the test case."
+            },
+            "description": {
+                "type": "string",
+                "description": "What this test case is verifying."
+            },
+            "attacker": {
+                "$ref": "team.schema.json#/properties/sets/items"
+            },
+            "defender": {
+                "$ref": "team.schema.json#/properties/sets/items"
+            },
+            "moveId": {
+                "type": "string"
+            },
+            "fieldState": {
+                "type": "object",
+                "properties": {
+                    "weather": {
+                        "type": "string"
+                    },
+                    "terrain": {
+                        "type": "string"
+                    },
+                    "isCritical": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "screens": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "reflect",
+                                "light_screen"
+                            ]
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
+            "expectedDamageRange": {
+                "type": "array",
+                "items": [
+                    {
+                        "type": "integer"
+                    },
+                    {
+                        "type": "integer"
+                    }
+                ],
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "The expected minimum and maximum damage output (e.g., [85, 100])."
+            }
+        },
+        "required": [
+            "caseId",
+            "description",
+            "attacker",
+            "defender",
+            "moveId",
+            "expectedDamageRange"
+        ]
+    }
+}

@@ -1,0 +1,283 @@
+{
+    "dataVersion": "0.1.0",
+    "generation": 9,
+    "regulationTags": [
+        "reg_a"
+    ],
+    "battleField": {
+        "weather": [
+            {
+                "id": "sun",
+                "name": {
+                    "en": "Harsh Sunlight",
+                    "ja": "ひざしがつよい"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "heat_rock"
+                ]
+            },
+            {
+                "id": "rain",
+                "name": {
+                    "en": "Rain",
+                    "ja": "あめ"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "damp_rock"
+                ]
+            },
+            {
+                "id": "sandstorm",
+                "name": {
+                    "en": "Sandstorm",
+                    "ja": "すなあらし"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "smooth_rock"
+                ],
+                "modifiers": [
+                    {
+                        "event": "onStatCalc",
+                        "predicate": {
+                            "self.types": [
+                                "rock"
+                            ]
+                        },
+                        "effect": {
+                            "effectType": "statMultiplier",
+                            "params": {
+                                "stat": "spd",
+                                "multiplier": 1.5
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "snow",
+                "name": {
+                    "en": "Snow",
+                    "ja": "ゆき"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "icy_rock"
+                ],
+                "modifiers": [
+                    {
+                        "event": "onStatCalc",
+                        "predicate": {
+                            "self.types": [
+                                "ice"
+                            ]
+                        },
+                        "effect": {
+                            "effectType": "statMultiplier",
+                            "params": {
+                                "stat": "def",
+                                "multiplier": 1.5
+                            }
+                        }
+                    }
+                ]
+            }
+        ],
+        "terrain": [
+            {
+                "id": "electric_terrain",
+                "name": {
+                    "en": "Electric Terrain",
+                    "ja": "エレキフィールド"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "terrain_extender"
+                ]
+            },
+            {
+                "id": "grassy_terrain",
+                "name": {
+                    "en": "Grassy Terrain",
+                    "ja": "グラスフィールド"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "terrain_extender"
+                ]
+            },
+            {
+                "id": "misty_terrain",
+                "name": {
+                    "en": "Misty Terrain",
+                    "ja": "ミストフィールド"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "terrain_extender"
+                ]
+            },
+            {
+                "id": "psychic_terrain",
+                "name": {
+                    "en": "Psychic Terrain",
+                    "ja": "サイコフィールド"
+                },
+                "durationDefault": 5,
+                "extendByItem": [
+                    "terrain_extender"
+                ]
+            }
+        ],
+        "rooms": [
+            {
+                "id": "trick_room",
+                "name": {
+                    "en": "Trick Room",
+                    "ja": "トリックルーム"
+                },
+                "durationDefault": 5
+            },
+            {
+                "id": "wonder_room",
+                "name": {
+                    "en": "Wonder Room",
+                    "ja": "ワンダールーム"
+                },
+                "durationDefault": 5
+            },
+            {
+                "id": "magic_room",
+                "name": {
+                    "en": "Magic Room",
+                    "ja": "マジックルーム"
+                },
+                "durationDefault": 5
+            }
+        ],
+        "gravity": [
+            {
+                "id": "gravity",
+                "name": {
+                    "en": "Gravity",
+                    "ja": "じゅうりょく"
+                },
+                "durationDefault": 5
+            }
+        ]
+    },
+    "sideConditions": {
+        "entryHazards": [
+            {
+                "id": "stealth_rock",
+                "name": {
+                    "en": "Stealth Rock",
+                    "ja": "ステルスロック"
+                },
+                "maxStacks": 1,
+                "swappable": true,
+                "triggers": [
+                    {
+                        "event": "onSwitchIn",
+                        "effect": {
+                            "effectType": "damageByEffectiveness",
+                            "params": {
+                                "basePercent": 12.5
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "spikes",
+                "name": {
+                    "en": "Spikes",
+                    "ja": "まきびし"
+                },
+                "maxStacks": 3,
+                "swappable": true
+            },
+            {
+                "id": "toxic_spikes",
+                "name": {
+                    "en": "Toxic Spikes",
+                    "ja": "どくびし"
+                },
+                "maxStacks": 2,
+                "swappable": true
+            },
+            {
+                "id": "sticky_web",
+                "name": {
+                    "en": "Sticky Web",
+                    "ja": "ねばねばネット"
+                },
+                "maxStacks": 1,
+                "swappable": true,
+                "triggers": [
+                    {
+                        "event": "onSwitchIn",
+                        "effect": {
+                            "effectType": "statStageChange",
+                            "params": {
+                                "spe": -1
+                            }
+                        }
+                    }
+                ]
+            }
+        ],
+        "screens": [
+            {
+                "id": "reflect",
+                "name": {
+                    "en": "Reflect",
+                    "ja": "リフレクター"
+                },
+                "durationDefault": 5,
+                "multiplierSingles": 0.5,
+                "multiplierDoubles": 0.6667,
+                "critBypass": true,
+                "swappable": false
+            },
+            {
+                "id": "light_screen",
+                "name": {
+                    "en": "Light Screen",
+                    "ja": "ひかりのかべ"
+                },
+                "durationDefault": 5,
+                "multiplierSingles": 0.5,
+                "multiplierDoubles": 0.6667,
+                "critBypass": true,
+                "swappable": false
+            },
+            {
+                "id": "aurora_veil",
+                "name": {
+                    "en": "Aurora Veil",
+                    "ja": "オーロラベール"
+                },
+                "durationDefault": 5,
+                "multiplierSingles": 0.5,
+                "multiplierDoubles": 0.6667,
+                "critBypass": true,
+                "swappable": false
+            }
+        ],
+        "tailwind": [
+            {
+                "id": "tailwind",
+                "name": {
+                    "en": "Tailwind",
+                    "ja": "おいかぜ"
+                },
+                "durationDefault": 4,
+                "swappable": false
+            }
+        ]
+    },
+    "slotConditions": []
+}

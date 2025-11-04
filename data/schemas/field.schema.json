@@ -1,0 +1,223 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/field.schema.json",
+    "title": "Field States",
+    "description": "Schema for battle field, side conditions, and slot conditions.",
+    "type": "object",
+    "properties": {
+        "battleField": {
+            "type": "object",
+            "properties": {
+                "weather": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/fieldEffect"
+                    }
+                },
+                "terrain": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/fieldEffect"
+                    }
+                },
+                "rooms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/fieldEffect"
+                    }
+                },
+                "gravity": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/fieldEffect"
+                    }
+                }
+            }
+        },
+        "sideConditions": {
+            "type": "object",
+            "properties": {
+                "entryHazards": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/entryHazard"
+                    }
+                },
+                "screens": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/screen"
+                    }
+                },
+                "tailwind": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/sideEffect"
+                    }
+                }
+            }
+        },
+        "slotConditions": {
+            "type": "array",
+            "description": "Volatile statuses tied to a specific slot on the field.",
+            "items": {
+                "$ref": "#/$defs/slotCondition"
+            }
+        }
+    },
+    "required": [
+        "battleField",
+        "sideConditions",
+        "slotConditions"
+    ],
+    "$defs": {
+        "localizedName": {
+            "$ref": "natures.schema.json#/items/properties/name"
+        },
+        "dslArray": {
+            "$ref": "statuses.schema.json#/definitions/dslArray"
+        },
+        "fieldEffect": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z_]+$"
+                },
+                "name": {
+                    "$ref": "#/$defs/localizedName"
+                },
+                "durationDefault": {
+                    "type": "integer"
+                },
+                "extendByItem": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "priority": {
+                    "type": "integer"
+                },
+                "overrideRule": {
+                    "type": "string",
+                    "enum": [
+                        "replace",
+                        "ignoreIfSamePriority"
+                    ]
+                },
+                "modifiers": {
+                    "$ref": "#/$defs/dslArray"
+                }
+            },
+            "required": [
+                "id",
+                "name"
+            ]
+        },
+        "sideEffect": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z_]+$"
+                },
+                "name": {
+                    "$ref": "#/$defs/localizedName"
+                },
+                "durationDefault": {
+                    "type": "integer"
+                },
+                "swappable": {
+                    "type": "boolean",
+                    "description": "Can be swapped by Court Change."
+                },
+                "triggers": {
+                    "$ref": "#/$defs/dslArray"
+                }
+            },
+            "required": [
+                "id",
+                "name"
+            ]
+        },
+        "entryHazard": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/sideEffect"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "maxStacks": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "perStackDamage": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "onSwitchInEffect": {
+                            "type": "object"
+                        }
+                    }
+                }
+            ]
+        },
+        "screen": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/sideEffect"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "multiplierSingles": {
+                            "type": "number"
+                        },
+                        "multiplierDoubles": {
+                            "type": "number"
+                        },
+                        "critBypass": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            ]
+        },
+        "slotCondition": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z_]+$"
+                },
+                "name": {
+                    "$ref": "#/$defs/localizedName"
+                },
+                "durationDefault": {
+                    "type": "integer"
+                },
+                "hp": {
+                    "type": "integer",
+                    "description": "HP of substitute."
+                },
+                "sourceSlotId": {
+                    "type": "string"
+                },
+                "turnsLeft": {
+                    "type": "integer"
+                },
+                "triggers": {
+                    "$ref": "#/$defs/dslArray"
+                }
+            },
+            "required": [
+                "id",
+                "name"
+            ]
+        }
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/typechart.schema.json",
+    "title": "Type Chart",
+    "description": "Schema for Pokemon type effectiveness chart.",
+    "type": "object",
+    "properties": {
+        "dataVersion": {
+            "description": "Version of the data file, in semantic versioning format.",
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+        },
+        "generation": {
+            "description": "The Pokemon game generation this data pertains to.",
+            "type": "integer",
+            "minimum": 9
+        },
+        "regulationTags": {
+            "description": "List of regulation tags this data is applicable to.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "types": {
+            "description": "List of all type IDs.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 18,
+            "maxItems": 18,
+            "uniqueItems": true
+        },
+        "effectiveness": {
+            "description": "Matrix of type effectiveness, where rows are attacking types and columns are defending types.",
+            "type": "object",
+            "propertyNames": {
+                "$ref": "#/properties/types/items"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                    "$ref": "#/properties/types/items"
+                },
+                "additionalProperties": {
+                    "description": "Effectiveness multiplier. 0 for no effect, 0.5 for not very effective, 1 for normal, 2 for super effective.",
+                    "type": "number",
+                    "enum": [
+                        0,
+                        0.5,
+                        1,
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    "required": [
+        "dataVersion",
+        "generation",
+        "regulationTags",
+        "types",
+        "effectiveness"
+    ]
+}

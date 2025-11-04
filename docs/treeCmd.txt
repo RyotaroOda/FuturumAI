@@ -1,0 +1,1 @@
+tree -I "node_modules|__pycache__|.git|.vscode|dist|build"

@@ -1,0 +1,134 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/regulation.schema.json",
+    "title": "regulation",
+    "description": "Schema for defining a set of battle regulation.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "$ref": "species.schema.json#/items/$defs/idString"
+            },
+            "rules": {
+                "type": "object",
+                "properties": {
+                    "levelFixed": {
+                        "type": "integer"
+                    },
+                    "speciesClause": {
+                        "type": "boolean"
+                    },
+                    "itemClause": {
+                        "type": "boolean"
+                    },
+                    "allowedBattleType": {
+                        "type": "string",
+                        "enum": [
+                            "singles",
+                            "doubles"
+                        ]
+                    },
+                    "banned": {
+                        "type": "object",
+                        "properties": {
+                            "species": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "species.schema.json#/items/$defs/idString"
+                                }
+                            },
+                            "moves": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "species.schema.json#/items/$defs/idString"
+                                }
+                            },
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "species.schema.json#/items/$defs/idString"
+                                }
+                            },
+                            "abilities": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "species.schema.json#/items/$defs/idString"
+                                }
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "timer": {
+                        "type": "object",
+                        "properties": {
+                            "previewSec": {
+                                "type": "integer"
+                            },
+                            "turnSelectSec": {
+                                "type": "integer"
+                            },
+                            "yourTimeMin": {
+                                "type": "integer"
+                            },
+                            "gameTimeMin": {
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "previewSec",
+                            "turnSelectSec",
+                            "yourTimeMin",
+                            "gameTimeMin"
+                        ]
+                    },
+                    "tera": {
+                        "type": "object",
+                        "properties": {
+                            "enabled": {
+                                "type": "boolean"
+                            },
+                            "oncePerTeam": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "enabled"
+                        ]
+                    }
+                },
+                "required": [
+                    "levelFixed",
+                    "speciesClause",
+                    "itemClause",
+                    "allowedBattleType"
+                ]
+            },
+            "pool": {
+                "type": "object",
+                "properties": {
+                    "allowedSpeciesTags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "allowedSpeciesIds": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "species.schema.json#/items/$defs/idString"
+                        }
+                    },
+                    "exceptions": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "required": [
+            "id",
+            "rules",
+            "pool"
+        ]
+    }
+}

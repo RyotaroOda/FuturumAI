@@ -1,0 +1,32 @@
+[
+    {
+        "id": "reg_a",
+        "rules": {
+            "levelFixed": 50,
+            "speciesClause": true,
+            "itemClause": true,
+            "allowedBattleType": "singles",
+            "banned": {
+                "species": [],
+                "moves": [],
+                "items": [],
+                "abilities": []
+            },
+            "timer": {
+                "previewSec": 90,
+                "turnSelectSec": 45,
+                "yourTimeMin": 7,
+                "gameTimeMin": 20
+            },
+            "tera": {
+                "enabled": true,
+                "oncePerTeam": true
+            }
+        },
+        "pool": {
+            "allowedSpeciesTags": [
+                "reg_a_legal"
+            ]
+        }
+    }
+]

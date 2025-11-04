@@ -1,0 +1,79 @@
+技術スタック（ローカル開発）:
+- バックエンド:
+  - 言語/ランタイム: Python 3.11
+  - ライブラリ: FastAPI, Uvicorn, Pydantic, jsonschema, NumPy
+  - 品質/テスト: PyTest, Black, Ruff, MyPy
+- フロントエンド:
+  - 言語/ランタイム: Node 20, TypeScript 5
+  - ツール: React 18, Vite（react-tsテンプレート）, axios, Zod
+  - 品質/テスト: ESLint, Prettier, Vitest（必要に応じて）
+- データ/スキーマ:
+  - JSONカタログ＋JSON Schema（またはZod相当）
+  - 主要ファイル: species.json, moves.json, items.json, abilities.json, typechart.json, fields.json, learnsets.json, regulations.json, natures.json, statuses.json, mechanics.json, team.json
+  - 効果DSL: moves/items/abilities/fields/statusesで共通のtrigger/effect/predicate語彙
+
+プロジェクト固有規約（必読）:
+- データ規約:
+  - 参照IDは英小文字スネークケース（例: meowscarada, flower_trick）
+  - 表示名は name.{en,ja} に分離、内部キーは英語固定
+  - 各データに dataVersion（SemVer）、generation、regulationTags を持たせる
+  - 数値単位の統一: 確率・割合は整数％、倍率は小数、PPは整数、HPは整数。丸めはエンジン側で規定
+  - learnsets.jsonで合法性（method: level|tm|egg|tutor|transfer、legalInタグ）。regulations.jsonで禁止/例外を管理
+- DSL規約（イベント/効果/条件の語彙）:
+  - イベント例:
+    - onSwitchIn/onSwitchOut, onActionOrder, onTargeting/onRedirect
+    - beforeMove/onTryMove/onPrepareHit/onAccuracy/onCriticalCalc/onModifyType/onModifyPriority
+    - onDamageCalc（フェーズ指定: 威力/攻撃/防御/最終ダメ補正）, onHit/onDamaged/onAfterDamage
+    - onAfterMove/onAfterMoveUse, onStatStageChange, onDeductPP, onMoveFail, onResidual, onFaint, onTera
+  - 効果例:
+    - damageMultiplier/powerMultiplier/stabModifier/accuracyMultiplier/priorityChange/typeChange
+    - grantStatus/grantVolatile/clearVolatile/statStageChange/heal/drain/recoil
+    - setField/setSideCondition/clearSideCondition/swapSideConditions/forceSwitch/trap
+    - surviveAt1HP/consumeItem/suppressAbility/ignoreAbility/blockItemEffects/suppressItem
+    - overrideDamageFormula/repeatHit/multiHit/lockMove/chargeTurn/rechargeLock
+    - breakProtect/bypassProtect/bypassSubstitute/transformToTarget/formChange/scheduleDelayedAttack/weightChange/crashOnMiss
+  - 条件例:
+    - move.category/type/flags/isSpread, numberOfTargets, priorityBracket
+    - hpThreshold, status/volatile present, contactMadeThisHit, effectiveness
+    - fieldActive/sideConditionPresent
+    - userMovedFirstThisTurn/targetHasActedThisTurn
+    - targetIsSemiInvulnerable, moveKnownByTarget
+    - itemHeld/abilityActive/once/perBattle/perSwitch
+  - 語彙追加時は docs/effects-dsl.md を更新し、一貫性を優先
+- ダメージ・行動順規約:
+  - mechanics.jsonで丸め順・補正順を固定（例: base → /50 → +2 → ターゲット → 天候 → 急所 → 乱数16段 → STAB/テラ → タイプ相性 → やけど → スクリーン → その他）
+  - 行動順: priority → onActionOrder（クイドロ/爪/木の実） → Trick Room → 最終素早さ → 同速50%
+  - テラSTAB: 元タイプ一致1.5維持、新テラ一致1.5付与、元と同一テラで該当タイプ2.0、防御タイプはテラに置換
+  - スイッチイン処理: 入場 → ハザード → 入場特性 → 入場アイテム → 場自動効果
+- API規約（MVP時点）:
+  - /calc_damage: ダメージ分布16段、期待値、適用補正リストを返す
+  - /simulate_turn: 次状態とイベントログ（同時選択→解決→終了処理）を返す
+  - レスポンスは英語キー、数値は上記単位規約に従う
+- ディレクトリ・命名規約:
+  - /backend, /frontend, /data/{schemas|catalog|fixtures}, /docs を基本構成
+  - ファイル名はスネークケース、Reactコンポーネントはパスカルケース
+  - スキーマとカタログは同名ベース（例: moves.schema.json ↔ moves.json）
+- コード規約・品質:
+  - PythonはBlack/Ruff/MyPyを通す、JS/TSはESLint/Prettierを通す
+  - テストはPyTest（ゴールドケース必須）、フロントは必要に応じてVitest
+  - ローダCLIでスキーマ検証・参照整合性チェックを必須化（Fail-fast）
+- 乱数・再現性:
+  - 乱数seedをAPI入力で指定可能（テスト用）。ダメージ乱数は16段離散一様
+  - 同速は50%抽選、Protect連続成功率はmechanicsの定数に従う
+- i18n・表示:
+  - 内部処理は英語キー、UIは日本語/英語切替（name.{ja,en}を使用）
+- コンプライアンス:
+  - 実機クライアントへの介入禁止（画面/メモリの自動読み取りや操作補助は不可）
+  - ツールは練習・研究用。対戦中は手動入力前提
+- ライセンス・データ取り込み:
+  - 外部データ利用時はライセンス確認（例: ShowdownデータはMIT、帰属を明記）
+  - dataVersionと更新履歴を管理（SemVer）
+- コミット・ドキュメント:
+  - コミットプレフィックス推奨（feat:, fix:, data:, docs:, test:, chore:）
+  - docs/effects-dsl.md と docs/specs_damage.md は変更時に必ず更新
+
+引き継ぎ用基本コマンド（ローカル）:
+- Backend起動: uvicorn backend.main:app --reload
+- Frontend起動: npm run dev（frontendディレクトリ）
+- データ検証: python -m backend.core.data.loader validate ./data/catalog ./data/schemas
+- 最低限の動作確認: /healthが200、フロントでtypechart表示、catalogが全てバリデーション通過

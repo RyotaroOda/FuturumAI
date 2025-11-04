@@ -1,0 +1,94 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://futurum.ai/schemas/item.schema.json",
+    "title": "Items",
+    "description": "Schema for Pokemon items.",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+            },
+            "name": {
+                "$ref": "species.schema.json#/items/$defs/localizedName"
+            },
+            "kind": {
+                "type": "string",
+                "enum": [
+                    "choice_band",
+                    "choice_specs",
+                    "choice_scarf",
+                    "life_orb",
+                    "focus_sash",
+                    "leftovers",
+                    "assault_vest",
+                    "weakness_policy",
+                    "expert_belt",
+                    "plate",
+                    "berry",
+                    "terrain_extender",
+                    "weather_rock",
+                    "eject_pack",
+                    "eject_button",
+                    "throat_spray",
+                    "booster_energy",
+                    "white_herb",
+                    "power_herb",
+                    "air_balloon",
+                    "rocky_helmet",
+                    "protective_pads",
+                    "covert_cloak",
+                    "memory",
+                    "other"
+                ]
+            },
+            "consumable": {
+                "type": "boolean"
+            },
+            "oneTimeUse": {
+                "type": "boolean"
+            },
+            "trickable": {
+                "type": "boolean"
+            },
+            "removable": {
+                "type": "boolean"
+            },
+            "naturalGift": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "power": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "fling": {
+                "type": "object",
+                "properties": {
+                    "power": {
+                        "type": "integer"
+                    },
+                    "effect": {
+                        "type": "object"
+                    }
+                }
+            },
+            "triggers": {
+                "type": "array",
+                "items": {
+                    "type": "object"
+                }
+            }
+        },
+        "required": [
+            "id",
+            "name",
+            "kind"
+        ]
+    }
+}
